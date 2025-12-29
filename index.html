@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Annual Membership Metrics Report - Focused Ultrasound Foundation</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Source Sans 3', sans-serif;
+            --primary-blue: #3b82f6;
+            --secondary-blue: #1e40af;
+            --accent-teal: #14b8a6;
+            --light-blue: rgba(59, 130, 246, 0.18);
+            --success-green: #22c55e;
+            --warning-orange: #f59e0b;
+            --purple: #8b5cf6;
+            --dark-gray: #f5f5f7;
+            --medium-gray: rgba(255, 255, 255, 0.68);
+            --light-gray: rgba(255, 255, 255, 0.06);
+            --white: #ffffff;
+            --surface: #0f1013;
+            --surface-2: #16171c;
+            --surface-3: #1d1f26;
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --surface-highlight: rgba(255, 255, 255, 0.12);
+            --surface-tint: rgba(59, 130, 246, 0.08);
+            --shadow: 0 14px 26px rgba(0, 0, 0, 0.55), 0 8px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 50px rgba(0, 0, 0, 0.7), 0 12px 28px rgba(0, 0, 0, 0.5);
+            --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -10px 18px rgba(0, 0, 0, 0.45);
+            --body-bg: linear-gradient(180deg, #0a0b0e 0%, #12131a 100%);
+            --body-bg-radial1: rgba(59, 130, 246, 0.25);
+            --text-primary: #f5f5f7;
+            --text-secondary: rgba(255, 255, 255, 0.68);
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --dark-gray: #1a1a2e;
+            --medium-gray: rgba(0, 0, 0, 0.55);
+            --light-gray: rgba(0, 0, 0, 0.03);
+            --white: #ffffff;
+            --surface: #ffffff;
+            --surface-2: #ffffff;
+            --surface-3: #ffffff;
+            --surface-border: rgba(0, 0, 0, 0.08);
+            --surface-highlight: rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 3px rgba(0, 0, 0, 0.03);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+        }
+
+        [data-theme="light"] body {
+            background: #ffffff;
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .navbar {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #e11b2f 150%);
+            border-bottom: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="light"] .navbar-brand {
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="light"] .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .search-input {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="light"] .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        [data-theme="light"] .search-btn {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        [data-theme="light"] .theme-toggle {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="light"] .hamburger span {
+            background: #ffffff;
+        }
+
+        [data-theme="light"] .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 45%, #e11b2f 120%);
+        }
+
+        [data-theme="light"] .contact-footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 40%, #4a1018 70%, #e11b2f 120%);
+        }
+
+        [data-theme="light"] .kpi-card,
+        [data-theme="light"] .chart-card,
+        [data-theme="light"] .quarterly-section,
+        [data-theme="light"] .summary-table-container {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .kpi-card::after,
+        [data-theme="light"] .chart-card::before {
+            background: none;
+            opacity: 0;
+        }
+
+        [data-theme="light"] .kpi-value {
+            color: var(--text-primary);
+            text-shadow: none;
+        }
+
+        [data-theme="light"] .kpi-label {
+            color: var(--text-secondary);
+        }
+
+        [data-theme="light"] .chart-title,
+        [data-theme="light"] .section-title {
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .chart-subtitle {
+            color: var(--text-secondary);
+        }
+
+        [data-theme="light"] .chart-header {
+            border-bottom-color: rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .chart-container {
+            background: #fafafa;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="light"] .chart-container canvas {
+            filter: none;
+        }
+
+        [data-theme="light"] .release-card {
+            background: #fafafa;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        [data-theme="light"] .release-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .release-title {
+            color: var(--text-primary);
+        }
+
+        [data-theme="light"] .release-date,
+        [data-theme="light"] .outlets-label {
+            color: var(--text-secondary);
+        }
+
+        [data-theme="light"] .release-type.research {
+            background: rgba(20, 184, 166, 0.12);
+            color: #0d9488;
+        }
+
+        [data-theme="light"] .release-type.announcement {
+            background: rgba(245, 158, 11, 0.12);
+            color: #b45309;
+        }
+
+        [data-theme="light"] .release-type.alert {
+            background: rgba(139, 92, 246, 0.12);
+            color: #7c3aed;
+        }
+
+        [data-theme="light"] .outlet-tag {
+            background: #ffffff;
+            color: var(--text-primary);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="light"] .section-badge {
+            background: linear-gradient(135deg, #e11b2f, #b91c1c);
+        }
+
+        [data-theme="light"] .summary-table td {
+            color: var(--text-primary);
+            border-bottom-color: rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .summary-table tbody tr:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-theme="light"] .summary-table .total-row {
+            background: rgba(225, 27, 47, 0.08);
+        }
+
+        [data-theme="light"] .summary-table .total-row td {
+            color: #b91c1c;
+        }
+
+        [data-theme="light"] .kpi-change.positive {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        [data-theme="light"] .kpi-change.neutral {
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-secondary);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="light"] .kpi-icon {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="light"] .mobile-menu {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="light"] .mobile-menu-links a {
+            color: rgba(255, 255, 255, 0.9);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        [data-theme="light"] .mobile-menu-links a:hover {
+            color: #e11b2f;
+        }
+
+        [data-theme="light"] .mobile-search .search-input {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="light"] .search-no-results {
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="light"] .search-highlight {
+            background: rgba(225, 27, 47, 0.15);
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 16, 19, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            z-index: 1000;
+            border-bottom: 1px solid var(--surface-border);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Search */
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            background: var(--surface-2);
+            border: 1px solid var(--surface-border);
+            border-radius: 25px;
+            padding: 8px 40px 8px 16px;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #e11b2f;
+            width: 280px;
+        }
+
+        .search-input::placeholder {
+            color: var(--medium-gray);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .search-btn:hover {
+            color: #e11b2f;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--surface-2);
+            border: 1px solid var(--surface-border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: #e11b2f;
+            color: var(--white);
+            border-color: #e11b2f;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark-gray);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: rgba(15, 16, 19, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-bottom: 1px solid var(--surface-border);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu-links {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .mobile-menu-links a {
+            display: block;
+            padding: 12px 0;
+            color: var(--dark-gray);
+            text-decoration: none;
+            border-bottom: 1px solid var(--surface-border);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-menu-links a:hover {
+            color: #e11b2f;
+        }
+
+        .mobile-search {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .mobile-search .search-input {
+            width: 100%;
+        }
+
+        .mobile-search .search-input:focus {
+            width: 100%;
+        }
+
+        /* Desktop Nav Links */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e11b2f;
+        }
+
+        /* Search Results Highlight */
+        .search-highlight {
+            background: rgba(225, 27, 47, 0.3);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .search-no-results {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface-2);
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid var(--surface-border);
+            color: var(--dark-gray);
+            z-index: 1000;
+            display: none;
+        }
+
+        .search-no-results.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .search-container:not(.mobile-search) {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .navbar-actions {
+                gap: 8px;
+            }
+        }
+
+        /* Add padding to body for fixed navbar */
+        body {
+            padding-top: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background:
+                radial-gradient(circle at 18% 12%, rgba(225, 27, 47, 0.15), rgba(15, 16, 19, 0) 45%),
+                radial-gradient(circle at 85% 8%, rgba(255, 255, 255, 0.05), rgba(15, 16, 19, 0) 55%),
+                linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #0a0a0c 0%, #1b0b12 45%, #e11b2f 120%);
+            color: var(--white);
+            padding: 30px 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+            border-radius: 50%;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(225, 27, 47, 0.2), rgba(225, 27, 47, 0));
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-left,
+        .logo-right {
+            background: transparent;
+            padding: 12px 22px;
+            border-radius: 12px;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .logo-left img,
+        .logo-right img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+        }
+
+        .logo-right img {
+            height: 120px;
+        }
+
+        .logo-white {
+            filter: brightness(0) invert(1) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+        }
+
+        .header-title {
+            text-align: center;
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-title .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .header-title .period {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 55%, #0b0c10 100%);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow), var(--shadow-inset);
+            border: 1px solid var(--surface-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg), var(--shadow-inset);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.4));
+            opacity: 0.65;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .kpi-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .kpi-card.blue::before {
+            background: var(--primary-blue);
+        }
+
+        .kpi-card.teal::before {
+            background: var(--accent-teal);
+        }
+
+        .kpi-card.green::before {
+            background: var(--success-green);
+        }
+
+        .kpi-card.orange::before {
+            background: var(--warning-orange);
+        }
+
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: var(--white);
+            box-shadow: 0 14px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .kpi-card.blue .kpi-icon {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .kpi-card.teal .kpi-icon {
+            background: linear-gradient(135deg, var(--accent-teal), #0d9488);
+        }
+
+        .kpi-card.green .kpi-icon {
+            background: linear-gradient(135deg, var(--success-green), #16a34a);
+        }
+
+        .kpi-card.orange .kpi-icon {
+            background: linear-gradient(135deg, var(--warning-orange), #d97706);
+        }
+
+        .kpi-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .kpi-label {
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+
+        .kpi-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .kpi-change.positive {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .kpi-change.neutral {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%, #0b0c10 100%);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow), var(--shadow-inset);
+            border: 1px solid var(--surface-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.5));
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .chart-card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            font-family: var(--font-display);
+            letter-spacing: 0.02em;
+        }
+
+        .chart-subtitle {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-top: 3px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.45));
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -12px 18px rgba(0, 0, 0, 0.55);
+        }
+
+        .chart-container.tall {
+            height: 400px;
+        }
+
+        .chart-container canvas {
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.65));
+        }
+
+        /* Quarterly Sections */
+        .quarterly-section {
+            background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%, #0b0c10 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow), var(--shadow-inset);
+            border: 1px solid var(--surface-border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-badge {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            font-family: var(--font-display);
+            letter-spacing: 0.02em;
+        }
+
+        .release-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .release-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .release-card {
+            background: linear-gradient(160deg, var(--surface-3) 0%, #0f1014 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-blue);
+            border: 1px solid var(--surface-border);
+            box-shadow: var(--shadow-inset);
+            transition: transform 0.2s ease;
+        }
+
+        .release-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .release-card.research {
+            border-left-color: #14b8a6;
+        }
+
+        .release-card.announcement {
+            border-left-color: #f59e0b;
+        }
+
+        .release-card.alert {
+            border-left-color: #8b5cf6;
+        }
+
+        .release-type {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .release-type.research {
+            background: rgba(20, 184, 166, 0.25);
+            color: #5eead4;
+        }
+
+        .release-type.announcement {
+            background: rgba(245, 158, 11, 0.25);
+            color: #fcd34d;
+        }
+
+        .release-type.alert {
+            background: rgba(139, 92, 246, 0.25);
+            color: #c4b5fd;
+        }
+
+        .release-date {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin-bottom: 8px;
+        }
+
+        .release-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .outlets-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--medium-gray);
+            margin-bottom: 8px;
+        }
+
+        .outlet-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .outlet-tag {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            border: 1px solid var(--surface-border);
+        }
+
+        /* Summary Table */
+        .summary-table-container {
+            background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 60%, #0b0c10 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow), var(--shadow-inset);
+            border: 1px solid var(--surface-border);
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .summary-table th {
+            background: linear-gradient(135deg, #2b0e13, #e11b2f);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-table th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        .summary-table th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        .summary-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .summary-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 10px;
+        }
+
+        .summary-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 10px 0;
+        }
+
+        .summary-table .total-row {
+            background: var(--light-blue);
+            font-weight: 700;
+        }
+
+        .summary-table .total-row td {
+            color: var(--white);
+        }
+
+        /* Contact Footer */
+        .contact-footer {
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a0b12 40%, #2a0e16 70%, #e11b2f 120%);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 35px 45px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-lg), 0 0 60px rgba(225, 27, 47, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(225, 27, 47, 0.2), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .footer-logo-item {
+            justify-content: flex-end;
+        }
+
+        .footer-logo {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.7)) brightness(1.1);
+        }
+
+        .footer-logo.logo-white {
+            filter: brightness(0) invert(1) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+        }
+
+        .footer-logo.logo-white:hover {
+            filter: brightness(0) invert(1) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.7));
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3px;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .contact-value a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .header,
+            .kpi-card,
+            .chart-card,
+            .quarterly-section,
+            .summary-table-container,
+            .contact-footer {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .logo-container {
+                justify-content: center;
+            }
+
+            .kpi-value {
+                font-size: 2.2rem;
+            }
+
+            .release-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-brand">FUSF Report 2025</a>
+            
+            <ul class="nav-links">
+                <li><a href="#kpi">KPIs</a></li>
+                <li><a href="#charts">Charts</a></li>
+                <li><a href="#quarterly">Quarterly</a></li>
+                <li><a href="#summary">Summary</a></li>
+            </ul>
+            
+            <div class="navbar-actions">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search report...">
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                
+                <button class="hamburger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="search-container mobile-search">
+            <input type="text" class="search-input" id="mobileSearchInput" placeholder="Search report...">
+            <button class="search-btn" onclick="performSearch('mobile')">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+        <ul class="mobile-menu-links">
+            <li><a href="#kpi" onclick="toggleMenu()">KPIs</a></li>
+            <li><a href="#charts" onclick="toggleMenu()">Charts</a></li>
+            <li><a href="#quarterly" onclick="toggleMenu()">Quarterly Highlights</a></li>
+            <li><a href="#summary" onclick="toggleMenu()">Summary Data</a></li>
+        </ul>
+    </div>
+
+    <!-- Search No Results Message -->
+    <div class="search-no-results" id="noResults">No results found</div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header animate">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-left">
+                        <img class="logo-white" src="https://www.newswise.com/assets/newTheme/img/logo-newSkin.png"
+                            alt="Newswise Logo"
+                            onerror="this.src='https://www.newswise.com/images/uploads/newswise-logo-2020.png'; this.onerror=null;">
+                    </div>
+                    <div class="logo-right">
+                        <img class="logo-white" src="Focused Ultrasound Foundation Logo.png"
+                            alt="Focused Ultrasound Foundation Logo">
+                    </div>
+                </div>
+                <div class="header-title">
+                    <h1>2025 Annual Membership Metrics Report</h1>
+                    <p class="subtitle">Focused Ultrasound Foundation Media Coverage Analysis</p>
+                    <span class="period"><i class="fas fa-calendar-alt"></i>&nbsp; Reporting Period: January – December
+                        2025</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpi">
+            <div class="kpi-card blue animate delay-1">
+                <div class="kpi-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                <div class="kpi-value">17</div>
+                <div class="kpi-label">Total Articles Published</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+112.5% from 8 (Jan-Sep)</span>
+                </div>
+            </div>
+            <div class="kpi-card teal animate delay-2">
+                <div class="kpi-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="kpi-value">94</div>
+                <div class="kpi-label">Unique Media Outlet Views</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+49.2% from 63 (Jan-Sep)</span>
+                </div>
+            </div>
+            <div class="kpi-card green animate delay-3">
+                <div class="kpi-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="kpi-value">10</div>
+                <div class="kpi-label">Research Results Articles</div>
+                <div class="kpi-change positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+6 in Q4</span>
+                </div>
+            </div>
+            <div class="kpi-card orange animate delay-4">
+                <div class="kpi-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="kpi-value">4</div>
+                <div class="kpi-label">Global Media Categories</div>
+                <div class="kpi-change neutral">
+                    <i class="fas fa-check"></i>
+                    <span>Newspapers, TV, Trade, Academic</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid" id="charts">
+            <div class="chart-card animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Content Distribution by Category</div>
+                        <div class="chart-subtitle">Breakdown of 17 total articles</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Quarterly Publication Volume</div>
+                        <div class="chart-subtitle">Articles published per quarter</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="quarterlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Year Period Comparison</div>
+                        <div class="chart-subtitle">Jan-Sep vs Oct-Dec 2025</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="periodChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Content Type Trend</div>
+                        <div class="chart-subtitle">Research vs Announcements over time</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card full-width animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Monthly Publication Timeline</div>
+                        <div class="chart-subtitle">Article distribution throughout 2025</div>
+                    </div>
+                </div>
+                <div class="chart-container tall">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q1 Section -->
+        <div class="quarterly-section animate" id="quarterly">
+            <div class="section-header">
+                <span class="section-badge">Q1</span>
+                <h2 class="section-title">First Quarter Highlights (January - March)</h2>
+            </div>
+            <div class="release-grid">
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> January 10, 2025</div>
+                    <div class="release-title">Breakthrough in Alzheimer's Treatment Using Noninvasive Focused
+                        Ultrasound</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Wall Street Journal</span>
+                        <span class="outlet-tag">Chemistry World</span>
+                        <span class="outlet-tag">HealthDay</span>
+                        <span class="outlet-tag">Medscape Medical News</span>
+                        <span class="outlet-tag">Crozet Gazette</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> February 18, 2025</div>
+                    <div class="release-title">The Focused Ultrasound Foundation Designates Columbia University as a
+                        Center of Excellence</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">JAMA</span>
+                        <span class="outlet-tag">Business and Health</span>
+                        <span class="outlet-tag">Fortune Magazine</span>
+                        <span class="outlet-tag">La Repubblica</span>
+                    </div>
+                </div>
+                <div class="release-card alert">
+                    <span class="release-type alert">Research Alert</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> February 28, 2025</div>
+                    <div class="release-title">White Paper: Treating Pancreatic Tumors Without Invasive Surgery</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Renal & Urology News</span>
+                        <span class="outlet-tag">Fox (WTVM-TV)</span>
+                        <span class="outlet-tag">American Journal of Managed Care</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 Section -->
+        <div class="quarterly-section animate">
+            <div class="section-header">
+                <span class="section-badge">Q2</span>
+                <h2 class="section-title">Second Quarter Highlights (April - June)</h2>
+            </div>
+            <div class="release-grid">
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> April 10, 2025</div>
+                    <div class="release-title">Focused Ultrasound Exceeds One Million Patients Treated Worldwide</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Financial Times</span>
+                        <span class="outlet-tag">Science News</span>
+                        <span class="outlet-tag">Tagesspiegel</span>
+                        <span class="outlet-tag">BioWorld</span>
+                        <span class="outlet-tag">KJZZ-FM (NPR)</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> April 15, 2025</div>
+                    <div class="release-title">Cell Therapy for Brain Tumors: Foundation Hosts Roundtable</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Irish Medical Times</span>
+                        <span class="outlet-tag">Inside Precision Medicine</span>
+                        <span class="outlet-tag">ClinicalOMICS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 Section -->
+        <div class="quarterly-section animate">
+            <div class="section-header">
+                <span class="section-badge">Q3</span>
+                <h2 class="section-title">Third Quarter Highlights (July - September)</h2>
+            </div>
+            <div class="release-grid">
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> July 15, 2025</div>
+                    <div class="release-title">UK FUSF and Pancreatic Cancer UK Partner to Fight Disease</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">HelloGiggles</span>
+                        <span class="outlet-tag">Applied Radiation Oncology</span>
+                    </div>
+                </div>
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> July 18, 2025</div>
+                    <div class="release-title">Noninvasive Liver Cancer Treatment Now Available in Virginia</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">WCAV-TV Newsplex</span>
+                        <span class="outlet-tag">Forward Motion</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> September 5, 2025</div>
+                    <div class="release-title">FUSF Designates Aarhus University Hospital as a Center of Excellence
+                    </div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Diagnostic Imaging</span>
+                        <span class="outlet-tag">Pharmaceutical Commerce</span>
+                        <span class="outlet-tag">Targeted Oncology</span>
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 November Section -->
+        <div class="quarterly-section animate">
+            <div class="section-header">
+                <span class="section-badge">Q4</span>
+                <h2 class="section-title">Fourth Quarter - November Highlights</h2>
+            </div>
+            <div class="release-grid">
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> November 4, 2025</div>
+                    <div class="release-title">Focused Ultrasound for Psychiatric Disorders: AI Improves Prediction of
+                        Capsulotomy Success</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Healio</span>
+                        <span class="outlet-tag">HealthDay</span>
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                        <span class="outlet-tag">Wainscot Media</span>
+                    </div>
+                </div>
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> November 4, 2025</div>
+                    <div class="release-title">Therapeutic Ultrasound for Glioblastoma: Carthera's Comparative Clinical
+                        Trial</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Corriere della Sera</span>
+                        <span class="outlet-tag">Newsday</span>
+                        <span class="outlet-tag">Straits Times (Singapore)</span>
+                        <span class="outlet-tag">Ivanhoe Broadcast News</span>
+                    </div>
+                </div>
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> November 12, 2025</div>
+                    <div class="release-title">Advancing Cancer Research with Histotripsy: Canine Osteosarcoma Trial
+                    </div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Live Science</span>
+                        <span class="outlet-tag">La Repubblica</span>
+                        <span class="outlet-tag">POZ Magazine</span>
+                        <span class="outlet-tag">Biermann Medizin</span>
+                    </div>
+                </div>
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> November 26, 2025</div>
+                    <div class="release-title">Glioblastoma Clinical Trial: Blood-Brain Barrier Opening is Safe</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">HealthDay</span>
+                        <span class="outlet-tag">Wainscot Media</span>
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 December Section -->
+        <div class="quarterly-section animate">
+            <div class="section-header">
+                <span class="section-badge">Q4</span>
+                <h2 class="section-title">Fourth Quarter - December Highlights</h2>
+            </div>
+            <div class="release-grid">
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> December 10, 2025</div>
+                    <div class="release-title">Focused Ultrasound Breakthrough for Brain Cancer: Graeme Woodworth, MD
+                    </div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Irish Medical Times</span>
+                        <span class="outlet-tag">Applied Radiation Oncology</span>
+                        <span class="outlet-tag">Next Avenue</span>
+                        <span class="outlet-tag">La Repubblica</span>
+                    </div>
+                </div>
+                <div class="release-card research">
+                    <span class="release-type research">Research Results</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> December 19, 2025</div>
+                    <div class="release-title">Focused Ultrasound for Pediatric Brain Cancer: Early Clinical Trial
+                        Results</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">HealthDay</span>
+                        <span class="outlet-tag">Wainscot Media</span>
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> December 10, 2025</div>
+                    <div class="release-title">Turku University Hospital Named a Center of Excellence</div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> December 19, 2025</div>
+                    <div class="release-title">Washington University in St. Louis Designated a Center of Excellence
+                    </div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">La Repubblica</span>
+                        <span class="outlet-tag">Wainscot Media</span>
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+                <div class="release-card announcement">
+                    <span class="release-type announcement">Announcement</span>
+                    <div class="release-date"><i class="fas fa-calendar"></i> December 22, 2025</div>
+                    <div class="release-title">Podcast: Expanding Focused Ultrasound Across Europe with Pascale Broks
+                    </div>
+                    <div class="outlets-label">Key Media Outlets:</div>
+                    <div class="outlet-tags">
+                        <span class="outlet-tag">Int. Journal on Hydropower & Dams</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Table -->
+        <div class="summary-table-container animate" id="summary">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-table"></i></span>
+                <h2 class="section-title">Annual Summary Data</h2>
+            </div>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Jan - Sep</th>
+                        <th>Oct - Dec (New)</th>
+                        <th>Total Articles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i class="fas fa-flask" style="color: #14b8a6; margin-right: 8px;"></i>Research
+                            Results</td>
+                        <td>4</td>
+                        <td>6</td>
+                        <td><strong>10</strong></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-bullhorn"
+                                style="color: #f59e0b; margin-right: 8px;"></i>Announcements</td>
+                        <td>3</td>
+                        <td>3</td>
+                        <td><strong>6</strong></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fas fa-bell" style="color: #8b5cf6; margin-right: 8px;"></i>Research Alerts
+                        </td>
+                        <td>1</td>
+                        <td>0</td>
+                        <td><strong>1</strong></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><i class="fas fa-chart-bar" style="margin-right: 8px;"></i><strong>Total Articles</strong>
+                        </td>
+                        <td><strong>8</strong></td>
+                        <td><strong>9</strong></td>
+                        <td><strong>17</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Media Reach Visualization -->
+        <div class="charts-grid">
+            <div class="chart-card full-width animate">
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Global Media Reach Categories</div>
+                        <div class="chart-subtitle">Distribution across media types</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="mediaReachChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Footer -->
+        <footer class="contact-footer animate">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <div class="contact-label">Telephone</div>
+                        <div class="contact-value">434-296-9417</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value"><a href="mailto:info@newswise.com">info@newswise.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <div class="contact-label">Website</div>
+                        <div class="contact-value"><a href="https://www.newswise.com"
+                                target="_blank">www.newswise.com</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div>
+                        <div class="contact-label">Report Generated</div>
+                        <div class="contact-value">December 2025</div>
+                    </div>
+                </div>
+                <div class="contact-item footer-logo-item">
+                    <img class="footer-logo logo-white"
+                        src="https://www.newswise.com/assets/newTheme/img/logo-newSkin.png" alt="Newswise Logo"
+                        onerror="this.src='https://www.newswise.com/images/uploads/newswise-logo-2020.png'; this.onerror=null;">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Chart.js Configuration
+        Chart.register(ChartDataLabels);
+        Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+        Chart.defaults.color = 'rgba(255, 255, 255, 0.75)';
+        Chart.defaults.plugins.datalabels = {
+            color: 'rgba(255, 255, 255, 0.9)',
+            font: { weight: '600', size: 12 },
+            anchor: 'end',
+            align: 'top',
+            offset: 4,
+            clamp: true,
+            textShadowBlur: 8,
+            textShadowColor: 'rgba(0, 0, 0, 0.7)',
+            formatter: (value) => value
+        };
+
+        // Category Pie Chart
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Research Results', 'Announcements', 'Research Alerts'],
+                datasets: [{
+                    data: [10, 6, 1],
+                    backgroundColor: ['#14b8a6', '#f59e0b', '#8b5cf6'],
+                    borderWidth: 2,
+                    borderColor: 'rgba(255, 255, 255, 0.18)',
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Quarterly Bar Chart
+        const quarterlyCtx = document.getElementById('quarterlyChart').getContext('2d');
+        new Chart(quarterlyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [{
+                    label: 'Articles Published',
+                    data: [3, 2, 3, 9],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.85)',
+                        'rgba(20, 184, 166, 0.85)',
+                        'rgba(245, 158, 11, 0.85)',
+                        'rgba(139, 92, 246, 0.85)'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.22)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    datalabels: {
+                        align: 'right',
+                        anchor: 'end',
+                        offset: 6
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 2
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.12)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Period Comparison Chart
+        const periodCtx = document.getElementById('periodChart').getContext('2d');
+        new Chart(periodCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan-Sep', 'Oct-Dec'],
+                datasets: [
+                    {
+                        label: 'Research Results',
+                        data: [4, 6],
+                        backgroundColor: '#14b8a6',
+                        borderRadius: 6,
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.22)'
+                    },
+                    {
+                        label: 'Announcements',
+                        data: [3, 3],
+                        backgroundColor: '#f59e0b',
+                        borderRadius: 6,
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.22)'
+                    },
+                    {
+                        label: 'Research Alerts',
+                        data: [1, 0],
+                        backgroundColor: '#8b5cf6',
+                        borderRadius: 6,
+                        borderWidth: 1,
+                        borderColor: 'rgba(255, 255, 255, 0.22)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        stacked: false,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.12)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Trend Line Chart
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [
+                    {
+                        label: 'Research Results',
+                        data: [1, 1, 2, 6],
+                        borderColor: '#14b8a6',
+                        backgroundColor: 'rgba(20, 184, 166, 0.18)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#14b8a6',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    },
+                    {
+                        label: 'Announcements',
+                        data: [1, 1, 1, 3],
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#f59e0b',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15,
+                            usePointStyle: true
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.12)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Timeline Chart
+        const timelineCtx = document.getElementById('timelineChart').getContext('2d');
+        new Chart(timelineCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Articles Published',
+                    data: [1, 2, 0, 2, 0, 0, 2, 0, 1, 0, 4, 5],
+                    backgroundColor: function (context) {
+                        const chart = context.chart;
+                        const { ctx, chartArea } = chart;
+                        if (!chartArea) return '#e11b2f';
+                        const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                        gradient.addColorStop(0, 'rgba(225, 27, 47, 0.35)');
+                        gradient.addColorStop(1, 'rgba(255, 74, 87, 0.9)');
+                        return gradient;
+                    },
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.12)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Media Reach Horizontal Bar Chart
+        const mediaReachCtx = document.getElementById('mediaReachChart').getContext('2d');
+        new Chart(mediaReachCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Online Academic Publishers', 'Trade Journals', 'Newspapers', 'Television'],
+                datasets: [{
+                    label: 'Outlet Coverage',
+                    data: [35, 28, 18, 13],
+                    backgroundColor: [
+                        '#3b82f6',
+                        '#14b8a6',
+                        '#f59e0b',
+                        '#8b5cf6'
+                    ],
+                    borderRadius: 8,
+                    borderSkipped: false,
+                    borderWidth: 1,
+                    borderColor: 'rgba(255, 255, 255, 0.2)'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.12)'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Estimated Coverage Distribution (%)'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Theme Toggle Functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('themeIcon');
+            const currentTheme = html.getAttribute('data-theme');
+            
+            if (currentTheme === 'light') {
+                html.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'dark');
+                updateChartColors('dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'light');
+                updateChartColors('light');
+            }
+        }
+
+        // Update chart colors based on theme
+        function updateChartColors(theme) {
+            const textColor = theme === 'light' ? '#1e293b' : 'rgba(255, 255, 255, 0.75)';
+            const gridColor = theme === 'light' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.12)';
+            const datalabelColor = theme === 'light' ? '#1e293b' : 'rgba(255, 255, 255, 0.9)';
+            
+            Chart.defaults.color = textColor;
+            Chart.defaults.plugins.datalabels.color = datalabelColor;
+            
+            // Refresh all charts
+            Chart.helpers.each(Chart.instances, function(instance) {
+                if (instance.options.scales) {
+                    if (instance.options.scales.y) {
+                        instance.options.scales.y.grid.color = gridColor;
+                        instance.options.scales.y.ticks.color = textColor;
+                        if (instance.options.scales.y.title) {
+                            instance.options.scales.y.title.color = textColor;
+                        }
+                    }
+                    if (instance.options.scales.x) {
+                        instance.options.scales.x.grid.color = gridColor;
+                        instance.options.scales.x.ticks.color = textColor;
+                        if (instance.options.scales.x.title) {
+                            instance.options.scales.x.title.color = textColor;
+                        }
+                    }
+                }
+                if (instance.options.plugins) {
+                    if (instance.options.plugins.legend && instance.options.plugins.legend.labels) {
+                        instance.options.plugins.legend.labels.color = textColor;
+                    }
+                    if (instance.options.plugins.datalabels) {
+                        instance.options.plugins.datalabels.color = datalabelColor;
+                    }
+                }
+                instance.update();
+            });
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-sun';
+                updateChartColors('light');
+            }
+        }
+
+        // Hamburger Menu Toggle
+        function toggleMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Search Functionality
+        function performSearch(source = 'desktop') {
+            const searchInput = source === 'mobile' 
+                ? document.getElementById('mobileSearchInput') 
+                : document.getElementById('searchInput');
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            const noResults = document.getElementById('noResults');
+            
+            // Clear previous highlights
+            clearHighlights();
+            
+            if (!searchTerm) {
+                noResults.classList.remove('show');
+                return;
+            }
+            
+            // Search in text content
+            const searchableElements = document.querySelectorAll('.release-title, .chart-title, .section-title, .kpi-label, .outlet-tag, .summary-table td');
+            let found = false;
+            let firstMatch = null;
+            
+            searchableElements.forEach(element => {
+                const text = element.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    found = true;
+                    highlightText(element, searchTerm);
+                    if (!firstMatch) {
+                        firstMatch = element;
+                    }
+                }
+            });
+            
+            if (found && firstMatch) {
+                noResults.classList.remove('show');
+                firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobileMenu');
+                const hamburger = document.querySelector('.hamburger');
+                if (mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            } else {
+                noResults.classList.add('show');
+                setTimeout(() => noResults.classList.remove('show'), 2000);
+            }
+        }
+
+        function highlightText(element, searchTerm) {
+            const innerHTML = element.innerHTML;
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            element.innerHTML = innerHTML.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function clearHighlights() {
+            const highlights = document.querySelectorAll('.search-highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch('desktop');
+            }
+        });
+
+        document.getElementById('mobileSearchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch('mobile');
+            }
+        });
+
+        // Initialize theme on load
+        document.addEventListener('DOMContentLoaded', loadTheme);
+
+    </script>
+</body>
+
+</html>
