@@ -493,6 +493,7 @@
         }
 
         @media (max-width: 768px) {
+
             .nav-links,
             .search-container:not(.mobile-search) {
                 display: none;
@@ -606,7 +607,7 @@
         }
 
         .logo-white {
-            filter: brightness(0) invert(1) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+            filter: grayscale(100%) brightness(0) invert(1) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
         }
 
         .header-title {
@@ -1224,14 +1225,14 @@
     <nav class="navbar">
         <div class="navbar-container">
             <a href="#" class="navbar-brand">FUSF Report 2025</a>
-            
+
             <ul class="nav-links">
                 <li><a href="#kpi">KPIs</a></li>
                 <li><a href="#charts">Charts</a></li>
                 <li><a href="#quarterly">Quarterly</a></li>
                 <li><a href="#summary">Summary</a></li>
             </ul>
-            
+
             <div class="navbar-actions">
                 <div class="search-container">
                     <input type="text" class="search-input" id="searchInput" placeholder="Search report...">
@@ -1239,11 +1240,11 @@
                         <i class="fas fa-search"></i>
                     </button>
                 </div>
-                
+
                 <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
                     <i class="fas fa-moon" id="themeIcon"></i>
                 </button>
-                
+
                 <button class="hamburger" onclick="toggleMenu()">
                     <span></span>
                     <span></span>
@@ -1283,7 +1284,7 @@
                             onerror="this.src='https://www.newswise.com/images/uploads/newswise-logo-2020.png'; this.onerror=null;">
                     </div>
                     <div class="logo-right">
-                        <img class="logo-white" src="Focused Ultrasound Foundation Logo.png"
+                        <img src="https://github.com/leornadia-newswise/images/blob/main/Focus%20Ultrasound%20Foundation.webp?raw=true"
                             alt="Focused Ultrasound Foundation Logo">
                     </div>
                 </div>
@@ -1682,8 +1683,7 @@
                         <td><strong>10</strong></td>
                     </tr>
                     <tr>
-                        <td><i class="fas fa-bullhorn"
-                                style="color: #f59e0b; margin-right: 8px;"></i>Announcements</td>
+                        <td><i class="fas fa-bullhorn" style="color: #f59e0b; margin-right: 8px;"></i>Announcements</td>
                         <td>3</td>
                         <td>3</td>
                         <td><strong>6</strong></td>
@@ -2102,7 +2102,7 @@
             const html = document.documentElement;
             const themeIcon = document.getElementById('themeIcon');
             const currentTheme = html.getAttribute('data-theme');
-            
+
             if (currentTheme === 'light') {
                 html.removeAttribute('data-theme');
                 themeIcon.className = 'fas fa-moon';
@@ -2121,12 +2121,12 @@
             const textColor = theme === 'light' ? '#1e293b' : 'rgba(255, 255, 255, 0.75)';
             const gridColor = theme === 'light' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.12)';
             const datalabelColor = theme === 'light' ? '#1e293b' : 'rgba(255, 255, 255, 0.9)';
-            
+
             Chart.defaults.color = textColor;
             Chart.defaults.plugins.datalabels.color = datalabelColor;
-            
+
             // Refresh all charts
-            Chart.helpers.each(Chart.instances, function(instance) {
+            Chart.helpers.each(Chart.instances, function (instance) {
                 if (instance.options.scales) {
                     if (instance.options.scales.y) {
                         instance.options.scales.y.grid.color = gridColor;
@@ -2159,7 +2159,7 @@
         function loadTheme() {
             const savedTheme = localStorage.getItem('theme');
             const themeIcon = document.getElementById('themeIcon');
-            
+
             if (savedTheme === 'light') {
                 document.documentElement.setAttribute('data-theme', 'light');
                 themeIcon.className = 'fas fa-sun';
@@ -2171,32 +2171,32 @@
         function toggleMenu() {
             const hamburger = document.querySelector('.hamburger');
             const mobileMenu = document.getElementById('mobileMenu');
-            
+
             hamburger.classList.toggle('active');
             mobileMenu.classList.toggle('active');
         }
 
         // Search Functionality
         function performSearch(source = 'desktop') {
-            const searchInput = source === 'mobile' 
-                ? document.getElementById('mobileSearchInput') 
+            const searchInput = source === 'mobile'
+                ? document.getElementById('mobileSearchInput')
                 : document.getElementById('searchInput');
             const searchTerm = searchInput.value.trim().toLowerCase();
             const noResults = document.getElementById('noResults');
-            
+
             // Clear previous highlights
             clearHighlights();
-            
+
             if (!searchTerm) {
                 noResults.classList.remove('show');
                 return;
             }
-            
+
             // Search in text content
             const searchableElements = document.querySelectorAll('.release-title, .chart-title, .section-title, .kpi-label, .outlet-tag, .summary-table td');
             let found = false;
             let firstMatch = null;
-            
+
             searchableElements.forEach(element => {
                 const text = element.textContent.toLowerCase();
                 if (text.includes(searchTerm)) {
@@ -2207,11 +2207,11 @@
                     }
                 }
             });
-            
+
             if (found && firstMatch) {
                 noResults.classList.remove('show');
                 firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
+
                 // Close mobile menu if open
                 const mobileMenu = document.getElementById('mobileMenu');
                 const hamburger = document.querySelector('.hamburger');
@@ -2241,13 +2241,13 @@
         }
 
         // Search on Enter key
-        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
                 performSearch('desktop');
             }
         });
 
-        document.getElementById('mobileSearchInput').addEventListener('keypress', function(e) {
+        document.getElementById('mobileSearchInput').addEventListener('keypress', function (e) {
             if (e.key === 'Enter') {
                 performSearch('mobile');
             }
